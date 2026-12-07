@@ -17,6 +17,7 @@ import com.topjohnwu.magisk.core.model.Release
 import com.topjohnwu.magisk.core.model.ReleaseAssets
 import com.topjohnwu.magisk.core.model.UpdateInfo
 import com.topjohnwu.magisk.core.model.latestValid
+import com.topjohnwu.magisk.core.model.shouldFallBackToBeta
 import retrofit2.HttpException
 import timber.log.Timber
 import java.io.IOException
@@ -34,7 +35,7 @@ class NetworkService(
             CUSTOM_CHANNEL -> fetchCustomUpdate(Config.customChannelUrl)
             else -> throw IllegalArgumentException()
         }
-        if (info.versionCode < Info.env.versionCode &&
+        if (shouldFallBackToBeta(info.versionCode, Info.env.versionCode) &&
             Config.updateChannel == DEFAULT_CHANNEL &&
             !BuildConfig.DEBUG
         ) {

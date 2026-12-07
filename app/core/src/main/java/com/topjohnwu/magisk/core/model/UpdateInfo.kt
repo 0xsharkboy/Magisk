@@ -70,6 +70,12 @@ inline fun List<Release>.latestValid(predicate: (Release) -> Boolean): Release? 
         .sortedByDescending { it.createdTime }
         .find(predicate)
 
+/**
+ * Whether a default-channel user should be moved to the Beta channel: only when a stable
+ * release exists ([latestStable] >= 0) and it is older than the installed version.
+ */
+fun shouldFallBackToBeta(latestStable: Int, installed: Int) = latestStable in 0 until installed
+
 private const val LAMBDA_SUFFIX = "-lambda."
 private const val CANARY_PREFIX = "canary-"
 
