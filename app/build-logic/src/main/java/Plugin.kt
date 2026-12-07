@@ -22,6 +22,7 @@ object Config {
 
     // Properties from gradle.properties, should always exist
     val versionCode: Int get() = get("magisk.versionCode")!!.toInt()
+    val appPackageName: String get() = get("magisk.appPackageName")!!
 }
 
 fun Project.rootFile(path: String): File {
