@@ -19,3 +19,7 @@ out
 
 # Keep Magisk custom skills in repository
 !/.agents/skills/magisk-*/
+
+# Superpowers specs and plans
+docs/superpowers/
+.superpowers/

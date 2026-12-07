@@ -1,3 +1,17 @@
+# Magisk Lambda
+
+Magisk Lambda is a fork of [Magisk](https://github.com/topjohnwu/Magisk) that adds
+quality-of-life features on top of the latest upstream release, in the spirit of the former
+Magisk Delta. It is not affiliated with the official Magisk project.
+
+- Downloads: [GitHub releases](https://github.com/0xsharkboy/magisk/releases)
+- [Switching between official Magisk and Magisk Lambda](docs/lambda/migration.md)
+- [Releasing Magisk Lambda](docs/lambda/releasing.md)
+
+Everything below is the original Magisk README.
+
+---
+
 ![](docs/images/logo.png)
 
 [![Downloads](https://img.shields.io/badge/dynamic/json?color=green&label=Downloads&query=totalString&url=https%3A%2F%2Fraw.githubusercontent.com%2Ftopjohnwu%2Fmagisk-files%2Fcount%2Fcount.json&cacheSeconds=1800)](https://raw.githubusercontent.com/topjohnwu/magisk-files/count/count.json)
