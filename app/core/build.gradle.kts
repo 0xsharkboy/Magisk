@@ -72,4 +72,6 @@ dependencies {
     // That's why we make it compileOnly.
     compileOnly(libs.test.junit)
     compileOnly(libs.test.uiautomator)
+
+    testImplementation(libs.junit)
 }

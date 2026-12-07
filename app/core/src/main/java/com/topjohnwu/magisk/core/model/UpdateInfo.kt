@@ -58,11 +58,40 @@ data class Release(
     val body: String,
     @param:Json(name = "created_at") val createdTime: Instant,
 ) {
-    val versionCode: Int get() {
-        return if (tag[0] == 'v') {
-            (tag.drop(1).toFloat() * 1000).toInt()
-        } else {
-            tag.drop(7).toInt()
-        }
+    val versionCode: Int get() = parseReleaseVersionCode(tag) ?: -1
+}
+
+/**
+ * Newest release (by creation time) matching [predicate], ignoring releases whose tag
+ * is not a recognized version.
+ */
+inline fun List<Release>.latestValid(predicate: (Release) -> Boolean): Release? =
+    filter { it.versionCode >= 0 }
+        .sortedByDescending { it.createdTime }
+        .find(predicate)
+
+private const val LAMBDA_SUFFIX = "-lambda."
+private const val CANARY_PREFIX = "canary-"
+
+/**
+ * Parse a release tag into a versionCode, or null if the tag is not recognized.
+ * - `v31.1` -> 31100 (upstream)
+ * - `v31.1-lambda.1` -> 31101 (Lambda, revision in 1..99)
+ * - `canary-31105` -> 31105
+ */
+fun parseReleaseVersionCode(tag: String): Int? {
+    if (tag.startsWith(CANARY_PREFIX)) {
+        return tag.removePrefix(CANARY_PREFIX).toIntOrNull()
     }
+    if (!tag.startsWith('v')) return null
+    val version = tag.drop(1)
+    val base = version.substringBefore(LAMBDA_SUFFIX)
+    val baseCode = base.toBigDecimalOrNull()
+        ?.movePointRight(3)
+        ?.let { runCatching { it.intValueExact() }.getOrNull() }
+        ?: return null
+    if (base == version) return baseCode
+    val revision = version.substringAfter(LAMBDA_SUFFIX).toIntOrNull() ?: return null
+    if (revision !in 1..99) return null
+    return baseCode + revision
 }

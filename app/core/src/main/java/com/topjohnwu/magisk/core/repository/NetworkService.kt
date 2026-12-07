@@ -16,6 +16,7 @@ import com.topjohnwu.magisk.core.model.GooglebookRecoveryJson
 import com.topjohnwu.magisk.core.model.Release
 import com.topjohnwu.magisk.core.model.ReleaseAssets
 import com.topjohnwu.magisk.core.model.UpdateInfo
+import com.topjohnwu.magisk.core.model.latestValid
 import retrofit2.HttpException
 import timber.log.Timber
 import java.io.IOException
@@ -61,11 +62,7 @@ class NetworkService(
         while (true) {
             val response = api.fetchReleases(page = page)
             val releases = response.body() ?: throw HttpException(response)
-            // Remove all non Magisk releases
-            releases.removeAll { it.tag[0] != 'v' && !it.tag.startsWith("canary") }
-            // Make sure it's sorted correctly
-            releases.sortByDescending { it.createdTime }
-            releases.find(predicate)?.let { return it }
+            releases.latestValid(predicate)?.let { return it }
             if (response.headers()["link"]?.contains("rel=\"next\"", ignoreCase = true) == true) {
                 page += 1
             } else {
@@ -106,8 +103,8 @@ class NetworkService(
 
     // Version number: debug == beta >= stable
 
-    // Find the latest non-prerelease
-    private suspend fun fetchStableUpdate() = api.fetchLatestRelease().asInfo()
+    // Find the latest non-prerelease with a recognized tag
+    private suspend fun fetchStableUpdate() = findRelease { !it.prerelease }.asInfo()
 
     // Find the latest release, regardless whether it's prerelease
     private suspend fun fetchBetaUpdate() = findRelease { true }.asInfo()

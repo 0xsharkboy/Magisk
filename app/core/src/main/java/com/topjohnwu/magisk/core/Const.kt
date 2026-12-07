@@ -42,6 +42,8 @@ object Const {
         const val SOURCE_CODE_URL = "https://github.com/0xsharkboy/magisk"
 
         const val GITHUB_API_URL = "https://api.github.com/"
+        const val RELEASE_OWNER = "0xsharkboy"
+        const val RELEASE_REPO = "magisk"
         const val GITHUB_PAGE_URL = "https://topjohnwu.github.io/magisk-files/"
         const val INVALID_URL = "https://example.com/"
         const val GOOGLEBOOK_RECOVERY_URL =
