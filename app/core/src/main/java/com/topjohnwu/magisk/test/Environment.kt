@@ -214,6 +214,17 @@ class Environment : TestCommon {
         ).exec().isSuccess)
     }
 
+    // Magisk Lambda: let `adb shell su` work on test emulators (used by lambda_bootloop_test.sh)
+    @Test
+    fun grantShellRoot() {
+        assertTrue(
+            "Failed to grant root to the shell",
+            Shell.cmd(
+                "magisk --sqlite \"REPLACE INTO policies (uid,policy,until,logging,notification) VALUES(2000,2,0,1,1)\""
+            ).exec().isSuccess
+        )
+    }
+
     @Test
     fun setupEnvironment() {
         runBlocking {

@@ -1,0 +1,6 @@
+id=lambda_test_benign
+name=Lambda test: benign
+version=v1
+versionCode=1
+author=Magisk Lambda
+description=TEST ONLY. Harmless module used as a bystander in bootloop tests.

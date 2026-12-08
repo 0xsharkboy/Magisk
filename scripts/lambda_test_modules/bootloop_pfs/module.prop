@@ -1,0 +1,6 @@
+id=lambda_test_bootloop_pfs
+name=Lambda test: bootloop in post-fs-data
+version=v1
+versionCode=1
+author=Magisk Lambda
+description=TEST ONLY. Reboots during post-fs-data while /data/adb/lambda_test_armed exists.
