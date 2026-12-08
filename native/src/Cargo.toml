@@ -2,7 +2,7 @@ cargo-features = ["panic-immediate-abort"]
 
 [workspace]
 exclude = ["external"]
-members = ["base", "base/derive", "boot", "core", "init", "sepolicy"]
+members = ["base", "base/derive", "boot", "core", "init", "lambda", "sepolicy"]
 resolver = "2"
 
 [workspace.package]
@@ -14,6 +14,7 @@ cc = "1.0"
 base = { path = "base" }
 derive = { path = "base/derive" }
 magiskpolicy = { path = "sepolicy" }
+lambda = { path = "lambda" }
 cxx = { path = "external/cxx-rs" }
 cxx-gen = { path = "external/cxx-rs/gen/lib" }
 libc = "0.2.189"

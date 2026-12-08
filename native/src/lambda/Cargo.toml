@@ -1,0 +1,11 @@
+[package]
+name = "lambda"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "lib.rs"
+doctest = false
+
+[lints]
+workspace = true
