@@ -11,6 +11,7 @@
 use crate::ffi::SuRequest;
 use crate::socket::Encodable;
 use base::derive::Decodable;
+use bootloop::boot_trace;
 use daemon::{MagiskD, connect_daemon_for_cxx};
 use logging::{android_logging, zygisk_close_logd, zygisk_get_logd, zygisk_logging};
 use magisk::magisk_main;
@@ -31,6 +32,7 @@ unsafe extern "C" {
 }
 
 mod bootstages;
+mod bootloop;
 #[path = "../include/consts.rs"]
 mod consts;
 mod daemon;
@@ -90,6 +92,10 @@ pub mod ffi {
         DenylistConfig,
         ZygiskConfig,
         BootloopCount,
+        LambdaAblEnabled,
+        LambdaAblTier1,
+        LambdaAblTier2,
+        LambdaAblReports,
     }
 
     #[repr(i32)]
@@ -192,6 +198,7 @@ pub mod ffi {
         fn zygisk_get_logd() -> i32;
         fn revert_unmount(pid: i32);
         fn zygisk_should_load_module(flags: u32) -> bool;
+        fn boot_trace(subject: &str, stage: &str, blocking: bool, event: &str);
         fn send_fd(socket: i32, fd: i32) -> bool;
         fn recv_fd(socket: i32) -> i32;
         fn recv_fds(socket: i32) -> Vec<i32>;

@@ -87,6 +87,10 @@ impl DbEntryKey {
             DbEntryKey::DenylistConfig => "denylist",
             DbEntryKey::ZygiskConfig => "zygisk",
             DbEntryKey::BootloopCount => "bootloop",
+            DbEntryKey::LambdaAblEnabled => "lambda_abl",
+            DbEntryKey::LambdaAblTier1 => "lambda_abl_t1",
+            DbEntryKey::LambdaAblTier2 => "lambda_abl_t2",
+            DbEntryKey::LambdaAblReports => "lambda_abl_reports",
             _ => "",
         }
     }
@@ -242,6 +246,10 @@ impl MagiskD {
             DbEntryKey::DenylistConfig => 0,
             DbEntryKey::ZygiskConfig => self.is_emulator as i32,
             DbEntryKey::BootloopCount => 0,
+            DbEntryKey::LambdaAblEnabled => 1,
+            DbEntryKey::LambdaAblTier1 => 2,
+            DbEntryKey::LambdaAblTier2 => 3,
+            DbEntryKey::LambdaAblReports => 5,
             _ => -1,
         };
         let mut func = |_: &[String], values: &DbValues| {

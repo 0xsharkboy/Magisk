@@ -221,12 +221,31 @@ void exec_module_scripts(Utf8CStr stage, const rust::Vec<ModuleInfo> &module_lis
         if (access(path, F_OK) == -1)
             continue;
         LOGI("%.*s: exec [%s.sh]\n", (int) m.name.size(), m.name.data(), stage.c_str());
+        // Magisk Lambda: trace script steps. Only scripts that block the boot (post-fs-data
+        // before the timeout) can be blamed; the stage name is chosen on the Rust side.
+        boot_trace(rust::Str(m.name), rust::Str(stage.c_str()), pfs && timer_pid > 0, "start");
         exec_t exec {
             .pre_exec = set_script_env,
             .fork = pfs ? xfork : fork_dont_care
         };
         exec_command(exec, BBEXEC_CMD, path);
-        PFS_WAIT()
+        // Same as PFS_WAIT(), but also traces how the script ended. A script that was still
+        // running at the timeout, or that was killed (e.g. by a reboot it triggered), did not
+        // finish normally: it stays open in the trace so that it can be blamed.
+        if (pfs) {
+            if (timer_pid < 0)
+                continue;
+            int status = 0;
+            const char *event = "end";
+            if (int pid = waitpid(-1, &status, 0); pid == timer_pid) {
+                LOGW("* post-fs-data scripts blocking phase timeout\n");
+                timer_pid = -1;
+                event = "timeout";
+            } else if (WIFSIGNALED(status)) {
+                event = "killed";
+            }
+            boot_trace(rust::Str(m.name), "post-fs-data", true, event);
+        }
     }
 
     PFS_DONE()

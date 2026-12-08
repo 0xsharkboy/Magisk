@@ -24,6 +24,7 @@ pb-rs = { workspace = true }
 
 [dependencies]
 base = { workspace = true, features = ["selinux"] }
+lambda = { workspace = true }
 cxx = { workspace = true }
 num-traits = { workspace = true }
 num-derive = { workspace = true }

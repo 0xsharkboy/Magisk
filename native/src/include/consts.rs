@@ -21,6 +21,15 @@ pub const MODULEUPGRADE: &str = concatcp!(SECURE_DIR, "/modules_update");
 pub const DATABIN: &str = concatcp!(SECURE_DIR, "/magisk");
 pub const MAGISKDB: &str = concatcp!(SECURE_DIR, "/magisk.db");
 
+// Magisk Lambda data, ignored by official Magisk
+pub const LAMBDA_DIR: &str = concatcp!(SECURE_DIR, "/lambda");
+pub const HEALTHY_MODULES: &str = concatcp!(LAMBDA_DIR, "/healthy_modules");
+pub const BOOT_TRACE: &str = concatcp!(LAMBDA_DIR, "/boot_trace");
+pub const BOOT_TRACE_PREV: &str = concatcp!(LAMBDA_DIR, "/boot_trace.prev");
+pub const TIER1_DONE: &str = concatcp!(LAMBDA_DIR, "/tier1_done");
+pub const REPORTS_DIR: &str = concatcp!(LAMBDA_DIR, "/reports");
+pub const PROTECTION_MARKER: &str = "lambda_protection";
+
 // tmpfs paths
 pub const INTERNAL_DIR: &str = ".magisk";
 pub const MAIN_CONFIG: &str = concatcp!(INTERNAL_DIR, "/config");

@@ -6,6 +6,7 @@ use crate::ffi::{
     get_magisk_tmp, initialize_denylist,
 };
 use crate::logging::setup_logfile;
+use lambda::Tier;
 use crate::module::disable_modules;
 use crate::mount::{clean_mounts, setup_preinit_dir};
 use crate::resetprop::get_prop;
@@ -139,12 +140,12 @@ impl MagiskD {
         self.set_db_setting(DbEntryKey::BootloopCount, boot_cnt + 1)
             .log()
             .ok();
-        let safe_mode = boot_cnt >= 2
-            || get_prop(cstr!("persist.sys.safemode")) == "1"
+        let manual = get_prop(cstr!("persist.sys.safemode")) == "1"
             || get_prop(cstr!("ro.sys.safemode")) == "1"
             || check_key_combo();
 
-        if safe_mode {
+        // Magisk Lambda: tiered protection (suspect modules first, then everything)
+        if self.lambda_bootloop_protection(boot_cnt, manual) == Tier::DisableAll {
             info!("* Safe mode triggered");
             // Disable all modules and zygisk so next boot will be clean
             disable_modules();
@@ -186,6 +187,7 @@ impl MagiskD {
 
         // Reset the bootloop counter once we have boot-complete
         self.set_db_setting(DbEntryKey::BootloopCount, 0).log_ok();
+        self.lambda_boot_complete();
         if self.is_headless {
             self.set_db_setting(DbEntryKey::SuMultiuserMode, MultiuserMode::User as i32)
                 .log_ok();

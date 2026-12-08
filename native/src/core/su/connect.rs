@@ -72,7 +72,7 @@ impl Extra<'_> {
 }
 
 impl MagiskD {
-    fn exec_cmd(&self, user: &str, action: &'static str, extras: &[Extra]) {
+    fn exec_cmd(&self, user: &str, action: &'static str, extras: &[Extra]) -> bool {
         let mut cmd = app_process();
         cmd.args([
             "/system/bin",
@@ -94,17 +94,38 @@ impl MagiskD {
 
         match cmd.output() {
             Ok(output) => {
-                if output.stderr.contains(b"Error") || output.stdout.contains(b"Error") {
+                let failed = |out: &Vec<u8>| out.contains(b"Error") || out.contains(b"ERROR");
+                if failed(&output.stderr) || failed(&output.stdout) {
                     error!(
                         "content call failed: {}",
                         String::from_utf8_lossy(&output.stderr)
                     );
+                } else {
+                    return output.status.success();
                 }
+                false
             }
             Err(e) => {
                 error!("failed to execute content call: {e}");
+                false
             }
         }
+    }
+
+    /// Tell the app that a new bootloop report is available.
+    pub fn notify_bootloop_report(&self, report: &str, count: i32) -> bool {
+        let extras = [
+            Extra {
+                key: "report",
+                value: Str(report),
+            },
+            Extra {
+                key: "count",
+                value: Int(count),
+            },
+        ];
+        // `content call` on recent Android rejects `--user current`: use the owner user
+        self.exec_cmd("0", "bootloop", &extras)
     }
 
     fn app_notify(&self, cred: &UCred, info: &SuInfo, request: &SuRequest) {

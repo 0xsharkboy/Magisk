@@ -1,3 +1,4 @@
+use crate::bootloop::boot_trace;
 use crate::consts::{MODULEMNT, MODULEROOT, MODULEUPGRADE, WORKERDIR};
 use crate::daemon::MagiskD;
 use crate::ffi::{ModuleInfo, exec_module_scripts, exec_script, get_magisk_tmp};
@@ -830,7 +831,9 @@ impl MagiskD {
 
         // Recollect modules (module scripts could remove itself)
         let modules = collect_modules(zygisk, true);
+        boot_trace("*", "mount", true, "start");
         self.apply_modules(&modules);
+        boot_trace("*", "mount", true, "end");
 
         self.module_list.set(modules).ok();
     }
