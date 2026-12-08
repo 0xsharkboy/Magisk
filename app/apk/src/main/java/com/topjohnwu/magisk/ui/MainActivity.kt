@@ -43,6 +43,8 @@ import com.topjohnwu.magisk.core.base.ActivityExtension
 import com.topjohnwu.magisk.core.base.SplashController
 import com.topjohnwu.magisk.core.base.SplashScreenHost
 import com.topjohnwu.magisk.core.wrap
+import com.topjohnwu.magisk.ui.bootloop.BootloopReportsScreen
+import com.topjohnwu.magisk.ui.bootloop.BootloopViewModel
 import com.topjohnwu.magisk.ui.component.ConfirmResult
 import com.topjohnwu.magisk.ui.component.rememberConfirmDialog
 import com.topjohnwu.magisk.ui.deny.DenyListScreen
@@ -127,6 +129,7 @@ class MainActivity : ComponentActivity(), SplashScreenHost {
                     val navigator = rememberNavigator(Route.Main)
                     CompositionLocalProvider(LocalNavigator provides navigator) {
                         HandleFlashIntent(navigator)
+                        HandleBootloopIntent(navigator)
 
                         NavDisplay(
                             backStack = navigator.backStack,
@@ -203,6 +206,11 @@ class MainActivity : ComponentActivity(), SplashScreenHost {
                                         onBack = { navigator.pop() },
                                     )
                                 }
+                                entry<Route.BootloopReports> { _ ->
+                                    val vm: BootloopViewModel = viewModel(factory = VMFactory)
+                                    LaunchedEffect(Unit) { vm.startLoading() }
+                                    BootloopReportsScreen(vm, onBack = { navigator.pop() })
+                                }
                                 entry<Route.Action> { key ->
                                     val vm: ActionViewModel = viewModel(factory = VMFactory)
                                     if (vm.isInterrupted) {
@@ -227,6 +235,18 @@ class MainActivity : ComponentActivity(), SplashScreenHost {
                     )
                 }
             }
+        }
+    }
+
+    // Magisk Lambda: the bootloop notification opens the reports screen
+    @Composable
+    private fun HandleBootloopIntent(navigator: Navigator) {
+        val intentVersion by intentState.collectAsStateWithLifecycle()
+        LaunchedEffect(intentVersion) {
+            val currentIntent = intent ?: return@LaunchedEffect
+            if (currentIntent.getStringExtra(Const.Key.OPEN_SECTION) != Const.Nav.BOOTLOOP) return@LaunchedEffect
+            currentIntent.removeExtra(Const.Key.OPEN_SECTION)
+            if (navigator.current() != Route.BootloopReports) navigator.push(Route.BootloopReports)
         }
     }
 

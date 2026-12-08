@@ -22,6 +22,10 @@ object Config : PreferenceConfig, DBConfig {
         const val SU_BIOMETRIC = "su_biometric"
         const val ZYGISK = "zygisk"
         const val BOOTLOOP = "bootloop"
+        const val LAMBDA_ABL = "lambda_abl"
+        const val LAMBDA_ABL_T1 = "lambda_abl_t1"
+        const val LAMBDA_ABL_T2 = "lambda_abl_t2"
+        const val LAMBDA_ABL_REPORTS = "lambda_abl_reports"
 
         // prefs
         const val SU_NOTIFICATION = "su_notification"
@@ -79,6 +83,10 @@ object Config : PreferenceConfig, DBConfig {
     var denyList = false
 
     var bootloop by dbSettings(Key.BOOTLOOP, 0)
+    var ablEnabled by dbSettings(Key.LAMBDA_ABL, true)
+    var ablTier1 by dbSettings(Key.LAMBDA_ABL_T1, 2)
+    var ablTier2 by dbSettings(Key.LAMBDA_ABL_T2, 3)
+    var ablReports by dbSettings(Key.LAMBDA_ABL_REPORTS, 5)
 
     var safetyNotice by preference(Key.SAFETY, true)
     var darkTheme by preference(Key.DARK_THEME, -1)

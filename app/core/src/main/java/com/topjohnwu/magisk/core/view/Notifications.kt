@@ -10,6 +10,7 @@ import android.os.Build.VERSION.SDK_INT
 import androidx.core.content.getSystemService
 import androidx.core.graphics.drawable.toIcon
 import com.topjohnwu.magisk.core.AppContext
+import com.topjohnwu.magisk.core.Const
 import com.topjohnwu.magisk.core.R
 import com.topjohnwu.magisk.core.download.DownloadEngine
 import com.topjohnwu.magisk.core.download.Subject
@@ -29,8 +30,10 @@ object Notifications {
     private const val PROGRESS_CHANNEL = "progress"
     private const val UPDATED_CHANNEL = "updated"
     private const val SU_CHANNEL = "su_notification"
+    private const val BOOTLOOP_CHANNEL = "lambda_bootloop"
+    private const val BOOTLOOP_ID = 6
 
-    private val nextId = AtomicInteger(APP_UPDATE_AVAILABLE_ID)
+    private val nextId = AtomicInteger(BOOTLOOP_ID)
 
     fun setup() {
         AppContext.apply {
@@ -43,7 +46,9 @@ object Notifications {
                     getString(R.string.updated_channel), NotificationManager.IMPORTANCE_HIGH)
                 val channel4 = NotificationChannel(SU_CHANNEL,
                     getString(R.string.su_notification_channel), NotificationManager.IMPORTANCE_HIGH)
-                mgr.createNotificationChannels(listOf(channel, channel2, channel3, channel4))
+                val channel5 = NotificationChannel(BOOTLOOP_CHANNEL,
+                    getString(R.string.lambda_bootloop_channel), NotificationManager.IMPORTANCE_HIGH)
+                mgr.createNotificationChannels(listOf(channel, channel2, channel3, channel4, channel5))
             }
         }
     }
@@ -65,6 +70,30 @@ object Notifications {
                 .setContentText(getText(R.string.updated_text))
                 .setAutoCancel(true)
             mgr.notify(APP_UPDATED_ID, builder.build())
+        }
+    }
+
+    // Magisk Lambda: a bootloop report was written during the last boot
+    @SuppressLint("InlinedApi")
+    fun bootloopReport(count: Int) {
+        // Called from the provider, possibly before the app UI ever ran: make sure channels exist
+        setup()
+        AppContext.apply {
+            val flag = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            val intent = selfLaunchIntent().putExtra(Const.Key.OPEN_SECTION, Const.Nav.BOOTLOOP)
+            val pending = PendingIntent.getActivity(this, BOOTLOOP_ID, intent, flag)
+            val builder = if (SDK_INT >= Build.VERSION_CODES.O) {
+                Notification.Builder(this, BOOTLOOP_CHANNEL)
+                    .setSmallIcon(getBitmap(R.drawable.ic_magisk_outline).toIcon())
+            } else {
+                Notification.Builder(this).setPriority(Notification.PRIORITY_HIGH)
+                    .setSmallIcon(R.drawable.ic_magisk_outline)
+            }
+                .setContentIntent(pending)
+                .setContentTitle(getText(R.string.lambda_bootloop_notif_title))
+                .setContentText(resources.getQuantityString(R.plurals.lambda_bootloop_notif_text, count, count))
+                .setAutoCancel(true)
+            mgr.notify(BOOTLOOP_ID, builder.build())
         }
     }
 

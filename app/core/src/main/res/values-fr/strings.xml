@@ -212,4 +212,42 @@
     <string name="install_unknown_denied">Autoriser "installation d’applications inconnues" pour activer cette fonctionnalité</string>
     <string name="app_not_found">Aucune application n’a été trouvée pour gérer cette action</string>
     <string name="reboot_apply_change">Redémarrer pour appliquer les changements</string>
+    <!-- Magisk Lambda: anti-bootloop -->
+    <string name="lambda_abl_title">Anti-bootloop</string>
+    <string name="lambda_abl_enable_title">Protection contre les bootloops</string>
+    <string name="lambda_abl_enable_summary">Désactive les modules modifiés récemment, puis tous les modules, si l\'appareil ne démarre plus</string>
+    <string name="lambda_abl_tier1_title">Désactiver les modules suspects après (démarrages ratés)</string>
+    <string name="lambda_abl_tier2_title">Désactiver tous les modules après (démarrages ratés)</string>
+    <string name="lambda_abl_reports_title">Rapports de bootloop à conserver</string>
+    <string name="lambda_disabled_by_protection">Désactivé par la protection anti-bootloop</string>
+    <string name="lambda_bootloop_channel">Protection anti-bootloop</string>
+    <string name="lambda_bootloop_notif_title">Bootloop évité</string>
+    <plurals name="lambda_bootloop_notif_text">
+        <item quantity="one">%d module a été désactivé. Touchez pour voir pourquoi.</item>
+        <item quantity="other">%d modules ont été désactivés. Touchez pour voir pourquoi.</item>
+    </plurals>
+    <string name="lambda_bootloop_reports_title">Rapports de bootloop</string>
+    <string name="lambda_bootloop_reports_summary">Voir ce que la protection a fait et pourquoi</string>
+    <string name="lambda_bootloop_no_reports">Aucun rapport de bootloop</string>
+    <string name="lambda_bootloop_tier1">Les modules suspects ont été désactivés</string>
+    <string name="lambda_bootloop_tier2">Tous les modules et Zygisk ont été désactivés</string>
+    <string name="lambda_bootloop_manual">Le mode sans échec a été demandé manuellement</string>
+    <string name="lambda_bootloop_culprit_module">Cause la plus probable : %1$s</string>
+    <string name="lambda_bootloop_culprit_mount">Cause la plus probable : le montage des fichiers des modules</string>
+    <string name="lambda_bootloop_culprit_unknown">La cause n\'a pas pu être déterminée</string>
+    <plurals name="lambda_bootloop_disabled">
+        <item quantity="one">%d module désactivé :</item>
+        <item quantity="other">%d modules désactivés :</item>
+    </plurals>
+    <string name="lambda_bootloop_zygisk_disabled">Zygisk a été désactivé. Réactivez-le dans les réglages quand vous serez prêt.</string>
+    <string name="lambda_bootloop_no_healthy_list">Aucune liste de modules fonctionnels n\'était encore connue : tous les modules activés étaient suspects.</string>
+    <string name="lambda_bootloop_save">Enregistrer le rapport</string>
+    <string name="lambda_bootloop_reenable_title">Réactiver un par un</string>
+    <plurals name="lambda_bootloop_reenable_remaining">
+        <item quantity="one">%d module est encore désactivé par la protection.</item>
+        <item quantity="other">%d modules sont encore désactivés par la protection.</item>
+    </plurals>
+    <string name="lambda_bootloop_reenable_next">Suivant : %1$s (la cause probable passe en dernier)</string>
+    <string name="lambda_bootloop_reenable_action">Réactiver et redémarrer</string>
+    <string name="lambda_bootloop_reenable_confirm">Réactiver %1$s et redémarrer maintenant ? Si l\'appareil ne démarre plus, la protection le désactivera à nouveau.</string>
 </resources>

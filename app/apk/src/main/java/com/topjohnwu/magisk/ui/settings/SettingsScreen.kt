@@ -43,6 +43,10 @@ import com.topjohnwu.magisk.ui.component.SettingsArrow
 import com.topjohnwu.magisk.ui.component.SettingsDropdown
 import com.topjohnwu.magisk.ui.component.SettingsSwitch
 import com.topjohnwu.magisk.ui.component.SmallTitle
+import com.topjohnwu.magisk.core.model.ABL_REPORTS_MAX
+import com.topjohnwu.magisk.core.model.ABL_REPORTS_MIN
+import com.topjohnwu.magisk.core.model.ABL_TIER_MAX
+import com.topjohnwu.magisk.core.model.ABL_TIER_MIN
 import com.topjohnwu.magisk.ui.component.onlyHorizontal
 import com.topjohnwu.magisk.ui.component.rememberBiometricAuth
 import com.topjohnwu.magisk.ui.component.rememberNotificationPermissionLauncher
@@ -87,6 +91,10 @@ fun SettingsScreen(
         onToggleDenyList = viewModel::toggleDenyList,
         // Drop taps while a screen transition runs, so a quick second tap can't push again
         onNavigateToDenyList = dropUnlessResumed { viewModel.navigateToDenyList() },
+        onToggleAbl = viewModel::setAblEnabled,
+        onAblTiersChanged = viewModel::setAblTiers,
+        onAblReportsChanged = viewModel::setAblReports,
+        onNavigateToBootloopReports = dropUnlessResumed { viewModel.navigateToBootloopReports() },
         onToggleSuAuth = { newValue ->
             requireAuth(force = true) {
                 viewModel.setSuAuth(newValue)
@@ -120,6 +128,10 @@ fun SettingsContent(
     onToggleZygisk: (Boolean) -> Unit,
     onToggleDenyList: (Boolean) -> Unit,
     onNavigateToDenyList: () -> Unit,
+    onToggleAbl: (Boolean) -> Unit,
+    onAblTiersChanged: (Int, Int) -> Unit,
+    onAblReportsChanged: (Int) -> Unit,
+    onNavigateToBootloopReports: () -> Unit,
     onToggleSuAuth: (Boolean) -> Unit,
     onMultiuserModeSelected: (Int) -> Unit,
     onNamespaceModeSelected: (Int) -> Unit,
@@ -209,6 +221,15 @@ fun SettingsContent(
                             onToggleZygisk = onToggleZygisk,
                             onToggleDenyList = onToggleDenyList,
                             onNavigateToDenyList = onNavigateToDenyList,
+                        )
+                    }
+                    Column {
+                        AntiBootloopSection(
+                            uiState = uiState,
+                            onToggleAbl = onToggleAbl,
+                            onAblTiersChanged = onAblTiersChanged,
+                            onAblReportsChanged = onAblReportsChanged,
+                            onNavigateToBootloopReports = onNavigateToBootloopReports,
                         )
                     }
                 }
@@ -627,5 +648,78 @@ private fun DownloadPathDialog(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+}
+
+// --- Anti-bootloop (Magisk Lambda) ---
+@Composable
+private fun AntiBootloopSection(
+    uiState: SettingsUiState,
+    onToggleAbl: (Boolean) -> Unit,
+    onAblTiersChanged: (Int, Int) -> Unit,
+    onAblReportsChanged: (Int) -> Unit,
+    onNavigateToBootloopReports: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    SmallTitle(text = stringResource(CoreR.string.lambda_abl_title))
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+    ) {
+        SettingsSwitch(
+            title = stringResource(CoreR.string.lambda_abl_enable_title),
+            summary = stringResource(CoreR.string.lambda_abl_enable_summary),
+            checked = uiState.ablEnabled,
+            onCheckedChange = onToggleAbl
+        )
+
+        if (uiState.ablEnabled) {
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+            )
+            val tier1Values = (ABL_TIER_MIN until ABL_TIER_MAX).toList()
+            SettingsDropdown(
+                title = stringResource(CoreR.string.lambda_abl_tier1_title),
+                items = tier1Values.map { it.toString() },
+                selectedIndex = tier1Values.indexOf(uiState.ablTier1).coerceAtLeast(0),
+                onSelectedIndexChange = { onAblTiersChanged(tier1Values[it], uiState.ablTier2) }
+            )
+
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+            )
+            val tier2Values = ((uiState.ablTier1 + 1)..ABL_TIER_MAX).toList()
+            SettingsDropdown(
+                title = stringResource(CoreR.string.lambda_abl_tier2_title),
+                items = tier2Values.map { it.toString() },
+                selectedIndex = tier2Values.indexOf(uiState.ablTier2).coerceAtLeast(0),
+                onSelectedIndexChange = { onAblTiersChanged(uiState.ablTier1, tier2Values[it]) }
+            )
+
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+            )
+            val reportValues = (ABL_REPORTS_MIN..ABL_REPORTS_MAX).toList()
+            SettingsDropdown(
+                title = stringResource(CoreR.string.lambda_abl_reports_title),
+                items = reportValues.map { it.toString() },
+                selectedIndex = reportValues.indexOf(uiState.ablReports).coerceAtLeast(0),
+                onSelectedIndexChange = { onAblReportsChanged(reportValues[it]) }
+            )
+        }
+
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        )
+        SettingsArrow(
+            title = stringResource(CoreR.string.lambda_bootloop_reports_title),
+            summary = stringResource(CoreR.string.lambda_bootloop_reports_summary),
+            onClick = onNavigateToBootloopReports
+        )
     }
 }

@@ -42,6 +42,12 @@ data class SettingsUiState(
     val isZygiskPendingReboot: Boolean = false,
     val denyListEnabled: Boolean = false,
 
+    // Anti-bootloop Section (Magisk Lambda)
+    val ablEnabled: Boolean = true,
+    val ablTier1: Int = 2,
+    val ablTier2: Int = 3,
+    val ablReports: Int = 5,
+
     // Superuser Section
     val suAuthEnabled: Boolean = false,
     val selectedMultiuserModeIndex: Int = 0,

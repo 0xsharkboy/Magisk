@@ -70,5 +70,6 @@ object Const {
         const val SETTINGS = "settings"
         const val MODULES = "modules"
         const val SUPERUSER = "superuser"
+        const val BOOTLOOP = "bootloop"
     }
 }

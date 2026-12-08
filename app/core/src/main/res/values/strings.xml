@@ -240,4 +240,42 @@
     <string name="reboot_apply_change">Reboot to apply changes</string>
     <string name="running_exit_title">Execution in progress</string>
     <string name="running_exit_msg">Are you sure you want to exit? The running operation may not complete.</string>
+    <!-- Magisk Lambda: anti-bootloop -->
+    <string name="lambda_abl_title">Anti-bootloop</string>
+    <string name="lambda_abl_enable_title">Bootloop protection</string>
+    <string name="lambda_abl_enable_summary">Disable recently changed modules, then all modules, when the device fails to boot</string>
+    <string name="lambda_abl_tier1_title">Disable suspect modules after (failed boots)</string>
+    <string name="lambda_abl_tier2_title">Disable all modules after (failed boots)</string>
+    <string name="lambda_abl_reports_title">Bootloop reports to keep</string>
+    <string name="lambda_disabled_by_protection">Disabled by the bootloop protection</string>
+    <string name="lambda_bootloop_channel">Bootloop protection</string>
+    <string name="lambda_bootloop_notif_title">Bootloop prevented</string>
+    <plurals name="lambda_bootloop_notif_text">
+        <item quantity="one">%d module was disabled. Tap to see why.</item>
+        <item quantity="other">%d modules were disabled. Tap to see why.</item>
+    </plurals>
+    <string name="lambda_bootloop_reports_title">Bootloop reports</string>
+    <string name="lambda_bootloop_reports_summary">See what the protection did and why</string>
+    <string name="lambda_bootloop_no_reports">No bootloop report</string>
+    <string name="lambda_bootloop_tier1">Suspect modules were disabled</string>
+    <string name="lambda_bootloop_tier2">All modules and Zygisk were disabled</string>
+    <string name="lambda_bootloop_manual">Safe mode was requested manually</string>
+    <string name="lambda_bootloop_culprit_module">Most likely cause: %1$s</string>
+    <string name="lambda_bootloop_culprit_mount">Most likely cause: mounting module files</string>
+    <string name="lambda_bootloop_culprit_unknown">The cause could not be determined</string>
+    <plurals name="lambda_bootloop_disabled">
+        <item quantity="one">%d module disabled:</item>
+        <item quantity="other">%d modules disabled:</item>
+    </plurals>
+    <string name="lambda_bootloop_zygisk_disabled">Zygisk was turned off. Turn it back on in Settings when ready.</string>
+    <string name="lambda_bootloop_no_healthy_list">No list of working modules was known yet, so every enabled module was a suspect.</string>
+    <string name="lambda_bootloop_save">Save report</string>
+    <string name="lambda_bootloop_reenable_title">Re-enable one by one</string>
+    <plurals name="lambda_bootloop_reenable_remaining">
+        <item quantity="one">%d module is still disabled by the protection.</item>
+        <item quantity="other">%d modules are still disabled by the protection.</item>
+    </plurals>
+    <string name="lambda_bootloop_reenable_next">Next: %1$s (the likely cause comes last)</string>
+    <string name="lambda_bootloop_reenable_action">Re-enable and reboot</string>
+    <string name="lambda_bootloop_reenable_confirm">Re-enable %1$s and reboot now? If the device fails to boot again, the protection will disable it again.</string>
 </resources>

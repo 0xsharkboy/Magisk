@@ -5,6 +5,7 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.topjohnwu.magisk.core.di.ServiceLocator
+import com.topjohnwu.magisk.ui.bootloop.BootloopViewModel
 import com.topjohnwu.magisk.ui.deny.DenyListViewModel
 import com.topjohnwu.magisk.ui.flash.FlashViewModel
 import com.topjohnwu.magisk.ui.home.HomeViewModel
@@ -27,4 +28,5 @@ val VMFactory: ViewModelProvider.Factory = viewModelFactory {
     initializer { ActionViewModel(createSavedStateHandle()) }
     initializer { ModuleViewModel() }
     initializer { SettingsViewModel() }
+    initializer { BootloopViewModel() }
 }

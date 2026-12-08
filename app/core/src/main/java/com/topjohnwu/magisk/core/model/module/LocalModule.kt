@@ -29,6 +29,7 @@ data class LocalModule(
     private val removeFile = base.getChildFile("remove")
     private val disableFile = base.getChildFile("disable")
     private val updateFile = base.getChildFile("update")
+    private val protectionFile = base.getChildFile("lambda_protection")
     val zygiskFolder = base.getChildFile("zygisk")
 
     val updated get() = updateFile.exists()
@@ -36,12 +37,14 @@ data class LocalModule(
     val isZygisk = zygiskFolder.exists()
     val zygiskUnloaded = zygiskFolder.getChildFile("unloaded").exists()
     val hasAction = base.getChildFile("action.sh").exists()
+    val disabledByProtection get() = protectionFile.exists()
 
     var enable: Boolean
         get() = !disableFile.exists()
         set(enable) {
             if (enable) {
                 disableFile.delete()
+                protectionFile.delete()
                 Shell.cmd("copy_preinit_files").submit()
             } else {
                 !disableFile.createNewFile()

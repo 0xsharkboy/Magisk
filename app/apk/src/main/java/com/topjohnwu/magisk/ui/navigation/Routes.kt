@@ -25,6 +25,9 @@ sealed interface Route : NavKey, Parcelable {
     data object SuperuserGrant : Route
 
     @Parcelize
+    data object BootloopReports : Route
+
+    @Parcelize
     data class Action(
         // The module's directory name: unlike the id in module.prop, it is unique
         val dir: String,

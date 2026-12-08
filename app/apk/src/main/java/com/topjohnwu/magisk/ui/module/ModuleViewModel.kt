@@ -42,12 +42,15 @@ data class ModuleItem(
         val isRiru = module.isRiru
         val zygiskUnloaded = isZygisk && module.zygiskUnloaded
 
-        showNotice = zygiskUnloaded ||
+        val protectedByLambda = !isEnabled && module.disabledByProtection
+
+        showNotice = protectedByLambda || zygiskUnloaded ||
             (Info.isZygiskEnabled && isRiru) ||
             (!Info.isZygiskEnabled && isZygisk)
         showAction = module.hasAction && !showNotice
         noticeText =
             when {
+                protectedByLambda -> CoreR.string.lambda_disabled_by_protection.asText()
                 zygiskUnloaded -> CoreR.string.zygisk_module_unloaded.asText()
                 isRiru -> CoreR.string.suspend_text_riru.asText(CoreR.string.zygisk.asText())
                 else -> CoreR.string.suspend_text_zygisk.asText(CoreR.string.zygisk.asText())

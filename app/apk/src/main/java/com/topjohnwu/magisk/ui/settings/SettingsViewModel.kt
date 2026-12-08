@@ -6,6 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.topjohnwu.magisk.arch.BaseViewModel
 import com.topjohnwu.magisk.core.AppContext
 import com.topjohnwu.magisk.core.Config
+import com.topjohnwu.magisk.core.model.ABL_REPORTS_MAX
+import com.topjohnwu.magisk.core.model.ABL_REPORTS_MIN
+import com.topjohnwu.magisk.core.model.normalizeTiers
 import com.topjohnwu.magisk.core.Const
 import com.topjohnwu.magisk.core.Info
 import com.topjohnwu.magisk.core.R as CoreR
@@ -64,6 +67,11 @@ class SettingsViewModel : BaseViewModel() {
             zygiskEnabled = Config.zygisk,
             isZygiskPendingReboot = Config.zygisk != Info.isZygiskEnabled,
             denyListEnabled = Config.denyList,
+
+            ablEnabled = Config.ablEnabled,
+            ablTier1 = Config.ablTier1,
+            ablTier2 = Config.ablTier2,
+            ablReports = Config.ablReports,
 
             selectedMultiuserModeIndex = Config.suMultiuserMode,
             selectedNamespaceModeIndex = Config.suMntNamespaceMode,
@@ -203,6 +211,28 @@ class SettingsViewModel : BaseViewModel() {
 
     fun navigateToDenyList() {
         navigateTo(Route.DenyList)
+    }
+
+    fun navigateToBootloopReports() {
+        navigateTo(Route.BootloopReports)
+    }
+
+    fun setAblEnabled(enabled: Boolean) {
+        Config.ablEnabled = enabled
+        _uiState.update { it.copy(ablEnabled = enabled) }
+    }
+
+    fun setAblTiers(tier1: Int, tier2: Int) {
+        val (t1, t2) = normalizeTiers(tier1, tier2)
+        Config.ablTier1 = t1
+        Config.ablTier2 = t2
+        _uiState.update { it.copy(ablTier1 = t1, ablTier2 = t2) }
+    }
+
+    fun setAblReports(count: Int) {
+        val value = count.coerceIn(ABL_REPORTS_MIN, ABL_REPORTS_MAX)
+        Config.ablReports = value
+        _uiState.update { it.copy(ablReports = value) }
     }
 
     fun setSuAuth(enabled: Boolean) {
